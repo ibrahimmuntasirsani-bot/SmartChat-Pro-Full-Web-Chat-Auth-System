@@ -1,2 +1,2 @@
-# SmartChat-Pro-Full-Web-Chat-Auth-System
-SmartChat Pro is a modern real-time chat application inspired by WhatsApp, built using HTML, CSS, and JavaScript.
+SmartChat Pro is a modern real-time chat application inspired by WhatsApp, built using HTML, CSS, and JavaScript. It features a clean, responsive, and mobile-friendly UI designed for smooth user experience across all devices.
+The app includes a simple authentication-style login screen, followed by a full chat interface where users can send and receive messages in real time UI style. It is designed for learning and showcasing frontend development skills, especially in building social media and messaging app interfaces.
