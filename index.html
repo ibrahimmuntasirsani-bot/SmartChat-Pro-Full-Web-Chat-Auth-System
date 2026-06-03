@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Chat App Clone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #111;
+}
+
+/* LOGIN SCREEN */
+#loginPage {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(#075e54, #128c7e);
+}
+
+.login-box {
+    background: white;
+    padding: 20px;
+    width: 300px;
+    border-radius: 10px;
+}
+
+.login-box h2 {
+    text-align: center;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 10px;
+    background: #25D366;
+    border: none;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* CHAT APP */
+#chatApp {
+    display: none;
+    height: 100vh;
+    flex-direction: column;
+}
+
+.header {
+    background: #075e54;
+    color: white;
+    padding: 15px;
+    font-size: 18px;
+}
+
+.chat-box {
+    flex: 1;
+    padding: 10px;
+    background: #ece5dd;
+    overflow-y: auto;
+}
+
+.msg {
+    background: white;
+    padding: 8px;
+    margin: 5px;
+    border-radius: 5px;
+    width: fit-content;
+}
+
+.input-area {
+    display: flex;
+}
+
+.input-area input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+}
+
+.input-area button {
+    padding: 10px;
+    background: #075e54;
+    color: white;
+    border: none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div id="loginPage">
+    <div class="login-box">
+        <h2>Login / Register</h2>
+        <input type="text" id="name" placeholder="Your name">
+        <input type="text" id="number" placeholder="Phone number">
+        <button onclick="login()">Continue</button>
+    </div>
+</div>
+
+<!-- CHAT APP -->
+<div id="chatApp">
+    <div class="header">
+        WhatsApp Clone - <span id="userName"></span>
+    </div>
+
+    <div class="chat-box" id="chatBox">
+        <div class="msg">Welcome 👋</div>
+    </div>
+
+    <div class="input-area">
+        <input type="text" id="msgInput" placeholder="Type message...">
+        <button onclick="sendMsg()">Send</button>
+    </div>
+</div>
+
+<script>
+function login() {
+    let name = document.getElementById("name").value;
+    let number = document.getElementById("number").value;
+
+    if(name === "" || number === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("chatApp").style.display = "flex";
+
+    document.getElementById("userName").innerText = name;
+}
+
+function sendMsg() {
+    let input = document.getElementById("msgInput");
+    let text = input.value;
+
+    if(text === "") return;
+
+    let div = document.createElement("div");
+    div.className = "msg";
+    div.innerText = text;
+
+    document.getElementById("chatBox").appendChild(div);
+    input.value = "";
+}
+</script>
+
+</body>
+</html>
